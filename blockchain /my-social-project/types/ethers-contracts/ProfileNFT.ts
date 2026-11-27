@@ -3,7 +3,24 @@
 /* eslint-disable */
 import type { BaseContract, BigNumberish, BytesLike, FunctionFragment, Result, Interface, EventFragment, AddressLike, ContractRunner, ContractMethod, Listener } from "ethers"
 import type { TypedContractEvent, TypedDeferredTopicFilter, TypedEventLog, TypedLogDescription, TypedListener, TypedContractMethod } from "./common.js"
-  
+type Network = "Solana" | "Arbitrum"| "Ethereum" | "Tether";
+interface Contract{
+  id: number,
+  username: string,
+  organization?: string,
+  network: Network,
+  amount: bigint,
+  TransactionPeriod: number,
+  isRegistered: boolean,
+  isActive: boolean,
+  balanceActive: bigint,
+  country: string,
+  actualPrice: bigint,
+  IsApproved: boolean,
+  Ownership: boolean,
+  ActiveSignature: boolean
+}
+//
 
   export interface ProfileNFTInterface extends Interface {
     getFunction(nameOrSignature: "approve" | "balanceOf" | "createProfile" | "getApproved" | "getNickname" | "isApprovedForAll" | "name" | "nicknames" | "owner" | "ownerOf" | "renounceOwnership" | "safeTransferFrom(address,address,uint256)" | "safeTransferFrom(address,address,uint256,bytes)" | "serverSigner" | "setApprovalForAll" | "setSigner" | "supportsInterface" | "symbol" | "takenNicknames" | "tokenURI" | "transferFrom" | "transferOwnership"): FunctionFragment;
@@ -440,8 +457,7 @@ getFunction(nameOrSignature: 'transferOwnership'): TypedContractMethod<
       [void],
       'nonpayable'
     >;
-
-    getEvent(key: 'Approval'): TypedContractEvent<ApprovalEvent.InputTuple, ApprovalEvent.OutputTuple, ApprovalEvent.OutputObject>;
+   //getEvent(key: 'Approval'): TypedContractEvent<ApprovalEvent.InputTuple, ApprovalEvent.OutputTuple, ApprovalEvent.OutputObject>;
 getEvent(key: 'ApprovalForAll'): TypedContractEvent<ApprovalForAllEvent.InputTuple, ApprovalForAllEvent.OutputTuple, ApprovalForAllEvent.OutputObject>;
 getEvent(key: 'OwnershipTransferred'): TypedContractEvent<OwnershipTransferredEvent.InputTuple, OwnershipTransferredEvent.OutputTuple, OwnershipTransferredEvent.OutputObject>;
 getEvent(key: 'ProfileCreated'): TypedContractEvent<ProfileCreatedEvent.InputTuple, ProfileCreatedEvent.OutputTuple, ProfileCreatedEvent.OutputObject>;

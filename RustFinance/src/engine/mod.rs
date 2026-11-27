@@ -18,7 +18,8 @@ use thiserror::Error;
 pub enum PnlError {
     #[error("price error for '{symbol}': {source}")]
     Price {
-        symbol: String,
+        symbol: String?,
+        symbol: Number,
         #[source]
         source: PriceError,
     },

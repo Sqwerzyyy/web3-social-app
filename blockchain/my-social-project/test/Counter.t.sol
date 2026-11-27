@@ -9,6 +9,8 @@ contract ProfileNFTTest is Test {
 
     uint256 internal profileSignerKey = 0xA11CE;
     uint256 internal kycSignerKey     = 0xB0B;
+    uint256 internal Balance = 0xB0B;
+    mapping ( uint256 => address) Balance;
 
     address internal profileSigner;
     address internal kycSigner;

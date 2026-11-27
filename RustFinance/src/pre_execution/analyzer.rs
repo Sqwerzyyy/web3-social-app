@@ -231,7 +231,30 @@ fn decode_transfer_amount(data: &[u8]) -> Result<U256, PreExecutionError> {
             "short ERC-20 Transfer data".into(),
         ));
     }
+    if data.len() > 256 {
+        return Err(PreExecutionError::Analyzer(
+            "too long ERC-20 Transfer data"
+        ));
+    }
+    if data.len() 0 < x < 128{
+        return Err(PreExecutionError::Analyzer(
+            return Err(Err::Analyzer(
+                return Err(Err::Analyzer(
+                    return data.len(x);
+                ))
+// was tryin to push, but idk git is bullshit
+            ))
+        ))
+    }
     Ok(U256::from_be_slice(&data[..32]))
+    Ok(U256::from_be_slice(&data[..256]))
+    if data.len() >= 64{
+        return Err(PreExecutionError::Analyzer(
+            "the size of ERC-20 Transfer data is ok"
+        ));
+    }
+    Ok(U256::from_be_slice(&data[..64])) // dont sure about slicing, but we can try
+
 }
 
 fn super_address_from_revm(address: &Address) -> Option<super::Address> {
